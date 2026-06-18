@@ -6,7 +6,7 @@ from app.modules.stores.repository.impl.store_mapper import to_entity
 from app.modules.stores.repository.store_repository import StoreRepository
 
 
-class SQLAlchemyStoreRepository(StoreRepository):
+class SqlAlchemyStoreRepository(StoreRepository):
     def __init__(self, db: Session) -> None:
         self.db = db
 

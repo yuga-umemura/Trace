@@ -1,6 +1,7 @@
 import enum
+import uuid
 
-from sqlalchemy import ARRAY, Enum, String
+from sqlalchemy import ARRAY, UUID, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 from app.infrastructure.db.base import Base
 
@@ -14,7 +15,9 @@ class PriceBand(str, enum.Enum):
 class StoreModel(Base):
     __tablename__ = "stores"
 
-    id: Mapped[str] = mapped_column(String, primary_key=True)
+    id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
+    )
 
     slug: Mapped[str] = mapped_column(String, unique=True, index=True)
 
@@ -26,10 +29,14 @@ class StoreModel(Base):
 
     map_url: Mapped[str | None] = mapped_column(String, nullable=True)
 
-    price_band: Mapped[PriceBand] = mapped_column(Enum(PriceBand))
+    price_min: Mapped[str] = mapped_column(Integer)
+
+    price_max: Mapped[str] = mapped_column(Integer)
 
     styles: Mapped[list[str]] = mapped_column(ARRAY(String))
 
     colors: Mapped[list[str]] = mapped_column(ARRAY(String))
 
-    description: Mapped[str | None] = mapped_column(String, nullable=True)
+    tagline: Mapped[str | None] = mapped_column(String(140), nullable=True)
+
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)

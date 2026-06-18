@@ -31,3 +31,6 @@ format-web:
 
 format-api:
 	cd apps/trace && uv run ruff format .
+
+test:
+	cd apps/trace && uv run pytest
